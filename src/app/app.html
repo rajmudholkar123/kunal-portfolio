@@ -1,0 +1,168 @@
+<header>
+  <div class="wrap row">
+    <a
+      class="logo"
+      href="#home"
+      aria-label="Kunal Paldewar home"
+      (click)="menu.set(false)"
+      >kp<span>.</span></a
+    >
+    <nav [class.show]="menu()" (click)="menu.set(false)">
+      <a href="#work">Projects</a><a href="#skills">Skills</a
+      ><a href="#about">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" download href="Kunal-Paldewar.pdf"
+      >Résumé
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg
+    ></a>
+    <button
+      class="menu"
+      (click)="menu.set(!menu())"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menu()"
+    >
+      {{menu()?'×':'☰'}}
+    </button>
+  </div>
+</header>
+<main>
+  <section id="home" class="wrap hero">
+    <div>
+      <small><i></i>Pune, India</small>
+      <h1>Kunal<br /><em>Paldewar</em><span>.</span></h1>
+      <h2>Full Stack Developer</h2>
+      <p>
+        I build web apps from the database to the interface, with a focus on
+        React, Node.js and TypeScript.
+      </p>
+      <div class="links">
+        <a href="#work" class="btn solid"
+          >Explore projects
+          <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+        ><a class="text" href="#contact"
+          >Get in touch
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </div>
+    <img src="mac.svg" alt="" width="560" height="500" />
+  </section>
+  <div class="strip">
+    @for(s of
+    ['React','TypeScript','Node.js','Next.js','Python','MongoDB'];track
+    s){<b>{{s}}</b>}
+  </div>
+  <section class="wrap" id="work">
+    <small>01 / Portfolio</small>
+    <h2>Selected <em>projects</em></h2>
+    <div class="grid">
+      @for(p of projects;track p.repo){
+      <a class="card" [href]="github+'/'+p.repo">
+        <div class="art" aria-hidden="true">
+          @if($first){
+          <div class="wave">
+            @for(n of [12,22,38,55,32,74,94,49,24,60,80,30,47,22,10];track
+            $index){<u [style.height.px]="n"></u>}
+          </div>
+          }@else{
+          <div class="stars">
+            @for (n of [1,2,3,4,5]; track n) {<svg viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"
+              /></svg
+            >}
+          </div>
+          }
+        </div>
+        <h3>
+          {{p.title}}
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+        </h3>
+        <small>{{p.stack}}</small>
+        <p>{{p.desc}}</p>
+        <strong
+          >View on GitHub
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></strong
+      ></a>
+      }
+    </div>
+  </section>
+  <section id="skills" class="wrap">
+    <small>02 / Toolkit</small>
+    <h2>Technical <em>skills</em></h2>
+    @for(s of skills;track s[0]){
+    <article>
+      <h3>{{s[0]}}</h3>
+      <p>{{s[1]}}</p>
+    </article>
+    }
+  </section>
+  <section id="about" class="wrap">
+    <small>03 / Background</small>
+    <h2>Education & <em>training</em></h2>
+    <article>
+      <h3>2022</h3>
+      <p>
+        B.Tech in Information Technology, MGM’s College of Engineering, Nanded ·
+        7.96 CGPA
+      </p>
+    </article>
+    <article>
+      <h3>2018</h3>
+      <p>
+        HSC in Computer Science, Pratibha Niketan Mahavidyalaya, Nanded · 72.31%
+      </p>
+    </article>
+    <details>
+      <summary>Certificates & participation</summary>
+      <p>
+        Infosys Springboard — React Associate<br />AlmaBetter — MERN full stack
+        development<br />PW Skills — Node.js backend development<br />Udemy —
+        JavaScript for Beginners and Complete Web Development<br />Anthropic
+        Academy and IBM SkillsBuild — AI coursework<br />Smart India Hackathon
+        2020 — Software Edition participant
+      </p>
+    </details>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <small>04 / Contact</small>
+    <h2>Let’s <em>talk.</em></h2>
+    <a class="email" href="mailto:kunalpaldewar1999@gmail.com"
+      >kunalpaldewar1999&#64;gmail.com
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" /></svg
+    ></a>
+    <div class="links">
+      <a [href]="github"
+        >GitHub
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M6 5h13v13" /></svg></a
+      ><a href="https://www.linkedin.com/in/kunalpaldewar1999/"
+        >LinkedIn
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M6 5h13v13" /></svg
+      ></a>
+      @if(prompt()){<button class="btn" (click)="install()">Install app</button
+      >}@else{<button class="btn" (click)="guide.showModal()">
+        How to install</button
+      >}
+    </div>
+    <dialog #guide>
+      <h3>Install this portfolio</h3>
+      <p>
+        In Chrome or Edge, open the browser menu and choose Install app or Add
+        to Home screen where available. On iPhone, open Safari and tap Share,
+        then Add to Home Screen.
+      </p>
+      <button class="btn" (click)="guide.close()">Close</button>
+    </dialog>
+  </div>
+</footer>
